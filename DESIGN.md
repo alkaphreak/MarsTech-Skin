@@ -60,7 +60,10 @@ extensions outside the Open Design schema are in `marstech.css`.
 - Header: brand at left (`sol4.space` with the dot in `--accent`), mono nav at right. A site with many
   sections adds a second row, the tools menu (`.mt-menu`): one row from 992px, a burger
   (`.mt-menu-toggle`) opening a vertical list below, never a horizontal scroll bar.
-- Each block may carry a mono uppercase label (`.mt-label`) above its content.
+- A mono uppercase label (`.mt-label`) either names a block that has no heading (use a real heading element:
+  `<h2 class="mt-label">`), or adds a fact the heading does not give (place, dates, count). Never one that
+  repeats the heading, and at most one above a heading per section (ADR 0001). The caption of a single value
+  ("Generated URL") or a notice on a result ("Sample response") stays a `<span>`.
 
 ## 6. Components
 
@@ -95,7 +98,7 @@ dropped so the outer `--focus-ring` stays visible: square corners while focused 
 
 ## 8. Voice & Brand
 
-- Short, technical, factual labels ("Raccourcir un lien", "200 OK").
+- Short, technical, factual labels ("Raccourcir un lien", "Lien créé").
 - French UI text on French-facing pages; code and ids stay as they are.
 
 ## 9. Anti-patterns
@@ -106,4 +109,8 @@ dropped so the outer `--focus-ring` stays visible: square corners while focused 
 - Low-contrast grey on grey: every text pair must stay at 4.5:1 or more.
 - Invented figures, testimonials or client logos: a mockup stays honest about what is real.
 - A fake "thank you" on a form that sends nothing yet: it says so instead.
+- Context leakage: ticket ids, API routes, ports, stack or prompt text shown to someone who does not need
+  them. API documentation is the exception.
+- Status without a state: a badge or status shows something that just happened or can change, never a
+  permanent condition, and never pulses for decoration.
 - Grid tracks in plain `1fr` (consuming sites): long content widens the column, use `minmax(0, 1fr)`.

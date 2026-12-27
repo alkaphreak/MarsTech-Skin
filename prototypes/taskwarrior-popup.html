@@ -54,11 +54,10 @@
 
   <div class="board">
     <div>
-      <span class="mt-label cap">Popup interactive</span>
+      <h2 class="mt-label cap">Popup interactive</h2>
       <div class="popup" role="region" aria-label="Send to Taskwarrior Hardened">
         <div class="p-head">
           <span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span>
-          <span class="mt-meta od-nowrap">127.0.0.1:34810</span>
         </div>
         <div class="p-body">
           <div>
@@ -79,42 +78,42 @@
         </div>
         <div class="p-foot">
           <button class="btn btn-primary mt-clip submit" id="submit" type="button">Add to Taskwarrior</button>
-          <div class="status-line" id="status" role="status" aria-live="polite"><span class="s-info">project:Links · POST localhost only</span></div>
+          <div class="status-line" id="status" role="status" aria-live="polite"><span class="s-info">project:Links</span></div>
         </div>
       </div>
 
       <div class="saved-list">
-        <span class="mt-label">Côté Taskwarrior · <span id="saved-count">0</span> favoris</span>
+        <h2 class="mt-label">Côté Taskwarrior · <span id="saved-count">0</span> favoris</h2>
         <ul id="saved"></ul>
         <div class="cmd" aria-label="Commandes utiles"><span class="pr">$</span> task project:Links list<br><span class="pr">$</span> task _get <span id="last-id">1</span>.url | xargs open <span class="cm"># macOS</span></div>
       </div>
     </div>
 
     <div>
-      <span class="mt-label cap">États de réponse (lecture seule)</span>
+      <h2 class="mt-label cap">États de réponse (lecture seule)</h2>
       <div class="states">
         <div class="popup static" aria-hidden="true">
-          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span><span class="mt-meta">200</span></div>
+          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span></div>
           <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1">Add to Taskwarrior</button><div class="status-line s-ok"><span class="sq"></span><span>Saved.</span></div></div>
         </div>
         <div class="popup static" aria-hidden="true">
-          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span><span class="mt-meta">200 · duplicate</span></div>
+          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span></div>
           <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1">Add to Taskwarrior</button><div class="status-line s-dup"><span class="sq"></span><span>Already saved.</span></div></div>
         </div>
         <div class="popup static" aria-hidden="true">
-          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span><span class="mt-meta">validation</span></div>
+          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span></div>
           <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1">Add to Taskwarrior</button><div class="status-line s-err"><span class="sq"></span><span>Title and URL are required.</span></div></div>
         </div>
         <div class="popup static" aria-hidden="true">
-          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span><span class="mt-meta">fetch failed</span></div>
-          <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1">Add to Taskwarrior</button><div class="status-line s-err"><span class="sq"></span><span>Error: connector not running (TypeError: NetworkError when attempting to fetch resource.)</span></div></div>
+          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span></div>
+          <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1">Add to Taskwarrior</button><div class="status-line s-err"><span class="sq"></span><span>Error: connector not running</span></div></div>
         </div>
         <div class="popup static" aria-hidden="true">
-          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span><span class="mt-meta">en cours</span></div>
+          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span></div>
           <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1" disabled>Saving…</button><div class="status-line s-info"><span class="sq"></span><span>Saving…</span></div></div>
         </div>
         <div class="popup static" aria-hidden="true">
-          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span><span class="mt-meta">500</span></div>
+          <div class="p-head"><span class="p-brand">Send to Taskwarrior<span class="dot">.</span></span></div>
           <div class="p-foot"><button class="btn btn-primary mt-clip submit" type="button" tabindex="-1">Add to Taskwarrior</button><div class="status-line s-err"><span class="sq"></span><span>Error: task add timed out</span></div></div>
         </div>
       </div>

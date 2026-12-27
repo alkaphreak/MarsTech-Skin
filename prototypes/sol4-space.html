@@ -22,7 +22,7 @@
   main { padding-block: var(--section-y-phone); min-height: 70vh; }
   @media (min-width: 1024px) { main { padding-block: 56px var(--section-y-phone); } }
   .view-head { max-width: 720px; margin-bottom: var(--space-8); }
-  .view-head h1 { font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl)); text-transform: uppercase; margin-top: var(--space-3); }
+  .view-head h1 { font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl)); text-transform: uppercase; }
   .view-head p { color: var(--fg-2); margin-top: var(--space-3); max-width: 65ch; }
   .home-head h1 { font-size: clamp(var(--text-3xl), 7vw, var(--text-4xl)); }
 
@@ -84,7 +84,6 @@
   <!-- HOME -->
   <section data-view="index" aria-labelledby="h-index">
     <div class="view-head home-head">
-      <span class="mt-label">Marstech - Link Spray</span>
       <h1 id="h-index">Open multiple URLs in one click.</h1>
       <p>Shorten URLs, share pastes, generate ids and many more. From Marstech for public use.</p>
       <div class="actions" style="margin-top: var(--space-6)">
@@ -92,13 +91,13 @@
         <a class="btn btn-secondary" href="#shortener" data-go="shortener">Shorten a URL</a>
       </div>
     </div>
-    <span class="mt-label" style="margin-bottom: var(--space-3)">Tools</span>
+    <h2 class="mt-label" style="margin-bottom: var(--space-3)">Tools</h2>
     <div class="tools" id="tool-grid"></div>
   </section>
 
   <!-- SPRAY -->
   <section data-view="spray" aria-labelledby="h-spray" hidden>
-    <div class="view-head"><span class="mt-label">GET /api/spray</span><h1 id="h-spray">Open multiple URLs at once</h1><p>To open multiple URLs in one click, follow a few simple steps: paste your links, generate the spray URL, share it.</p></div>
+    <div class="view-head"><h1 id="h-spray">Open multiple URLs at once</h1><p>To open multiple URLs in one click, follow a few simple steps: paste your links, generate the spray URL, share it.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div>
@@ -112,12 +111,12 @@
       <div>
         <p class="empty-note" id="spray-empty">Please provide some URLs in the text area. The generated URL appears here.</p>
         <div class="result" id="spray-result" hidden aria-live="polite">
-          <div class="result-head"><span class="status status-ok">201 Created</span><span class="mt-meta" id="spray-count"></span></div>
+          <div class="result-head"><span class="status status-ok">Spray created</span><span class="mt-meta" id="spray-count"></span></div>
           <span class="mt-label">Generated URL</span>
           <a class="big" id="spray-url" href="#" target="_blank" rel="noopener"></a>
           <div class="actions"><button class="btn btn-primary mt-clip" data-copy="spray-url" type="button">Copy</button><button class="btn btn-secondary" id="spray-shorten" type="button">Shorten Spray</button></div>
           <div id="spray-short-wrap" hidden><span class="mt-label">The spray link has been shortened</span><a class="big" id="spray-short" href="#" target="_blank" rel="noopener"></a></div>
-          <span class="mt-label" style="margin-top: var(--space-2)">Urls to open</span>
+          <h2 class="mt-label" style="margin-top: var(--space-2)">Urls to open</h2>
           <ul class="mono-list" id="spray-list"></ul>
         </div>
       </div>
@@ -126,7 +125,7 @@
 
   <!-- SHORTENER -->
   <section data-view="shortener" aria-labelledby="h-short" hidden>
-    <div class="view-head"><span class="mt-label">GET /api/url-shortener/shorten</span><h1 id="h-short">Shorten URL</h1><p>Shorten a long URL. The short code redirects to the original target.</p></div>
+    <div class="view-head"><h1 id="h-short">Shorten URL</h1><p>Shorten a long URL. The short code redirects to the original target.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div>
@@ -139,7 +138,7 @@
       <div>
         <p class="empty-note" id="short-empty">Your shortened link appears here.</p>
         <div class="result" id="short-result" hidden aria-live="polite">
-          <div class="result-head"><span class="status status-ok">201 Created</span><span class="mt-meta od-truncate" id="short-target"></span></div>
+          <div class="result-head"><span class="status status-ok">Link created</span><span class="mt-meta od-truncate" id="short-target"></span></div>
           <span class="mt-label">Shortened link</span>
           <a class="big" id="short-out" href="#" target="_blank" rel="noopener"></a>
           <div class="actions"><button class="btn btn-primary mt-clip" data-copy="short-out" type="button">Copy shortened link</button><a class="btn btn-secondary" href="#qr" data-go="qr" data-qr-from="short-out">QR code</a></div>
@@ -150,19 +149,19 @@
 
   <!-- UUID -->
   <section data-view="uuid" aria-labelledby="h-uuid" hidden>
-    <div class="view-head"><span class="mt-label">GET /api/uuid</span><h1 id="h-uuid">UUID generator</h1><p>Random version 4 UUIDs, generated on demand.</p></div>
+    <div class="view-head"><h1 id="h-uuid">UUID generator</h1><p>Random version 4 UUIDs, generated on demand.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div><label class="field-label" for="uuid-n">How many</label><select class="input" id="uuid-n"><option>1</option><option>5</option><option>10</option></select></div>
         <div class="actions"><button class="btn btn-primary mt-clip" id="uuid-go" type="button">Generate</button></div>
       </div>
-      <div class="result" aria-live="polite"><div class="result-head"><span class="mt-label">Result</span><button class="btn btn-ghost" id="uuid-copy" type="button">Copy all</button></div><ul class="mono-list" id="uuid-list"></ul></div>
+      <div class="result" aria-live="polite"><div class="result-head"><h2 class="mt-label">Result</h2><button class="btn btn-ghost" id="uuid-copy" type="button">Copy all</button></div><ul class="mono-list" id="uuid-list"></ul></div>
     </div>
   </section>
 
   <!-- RANDOM -->
   <section data-view="random" aria-labelledby="h-random" hidden>
-    <div class="view-head"><span class="mt-label">GET /api/random</span><h1 id="h-random">Random number</h1><p>Generate a random integer within a configurable range, bounds included.</p></div>
+    <div class="view-head"><h1 id="h-random">Random number</h1><p>Generate a random integer within a configurable range, bounds included.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div class="grid-2">
@@ -178,7 +177,7 @@
 
   <!-- PASTE -->
   <section data-view="paste" aria-labelledby="h-paste" hidden>
-    <div class="view-head"><span class="mt-label">POST /api/paste</span><h1 id="h-paste">Pastebin</h1><p>Here is a Pastebin like. Share a text by URL, optionally protected by a password.</p></div>
+    <div class="view-head"><h1 id="h-paste">Pastebin</h1><p>Here is a Pastebin like. Share a text by URL, optionally protected by a password.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div>
@@ -192,7 +191,7 @@
       <div>
         <p class="empty-note" id="paste-empty">Your paste ID and URL appear here.</p>
         <div class="result" id="paste-result" hidden aria-live="polite">
-          <div class="result-head"><span class="status status-ok">201 Created</span><span class="mt-meta" id="paste-lock"></span></div>
+          <div class="result-head"><span class="status status-ok">Paste created</span><span class="mt-meta" id="paste-lock"></span></div>
           <span class="mt-label">Your paste ID is</span><span class="big" id="paste-id"></span>
           <span class="mt-label">Your paste URL is</span><a class="big" id="paste-url" href="#" target="_blank" rel="noopener"></a>
           <div class="actions"><button class="btn btn-primary mt-clip" data-copy="paste-url" type="button">Copy my paste URL</button><button class="btn btn-secondary" id="paste-raw" type="button">Raw</button><a class="btn btn-secondary" href="#qr" data-go="qr" data-qr-from="paste-url">QR code</a></div>
@@ -204,7 +203,7 @@
 
   <!-- QR -->
   <section data-view="qr" aria-labelledby="h-qr" hidden>
-    <div class="view-head"><span class="mt-label">GET /api/qr</span><h1 id="h-qr">QR code</h1><p>Turn any text or link into a QR code image.</p></div>
+    <div class="view-head"><h1 id="h-qr">QR code</h1><p>Turn any text or link into a QR code image.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div><label class="field-label" for="qr-in">Text or URL <span aria-hidden="true">*</span></label><input class="input" id="qr-in" type="text" autocomplete="off" aria-describedby="qr-error" /><p class="field-error" id="qr-error" hidden></p></div>
@@ -212,7 +211,7 @@
       </div>
       <div class="result" id="qr-result" hidden aria-live="polite">
         <span class="mt-label sample">Sample response · image rendered by the server</span>
-        <div class="qr-box" role="img" aria-label="QR code placeholder">PNG 256×256<br>from /api/qr</div>
+        <div class="qr-box" role="img" aria-label="QR code placeholder">PNG 256×256</div>
         <span class="mt-meta od-truncate" id="qr-api"></span>
       </div>
     </div>
@@ -220,7 +219,7 @@
 
   <!-- MAILTO -->
   <section data-view="mailto" aria-labelledby="h-mailto" hidden>
-    <div class="view-head"><span class="mt-label">Mailto</span><h1 id="h-mailto">Mailto link builder</h1><p>Build a mailto: link with recipient, subject and body already filled.</p></div>
+    <div class="view-head"><h1 id="h-mailto">Mailto link builder</h1><p>Build a mailto: link with recipient, subject and body already filled.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div><label class="field-label" for="mt-to">To <span aria-hidden="true">*</span></label><input class="input" id="mt-to" type="email" autocomplete="off" aria-describedby="mt-error" /><p class="field-error" id="mt-error" hidden></p></div>
@@ -237,7 +236,7 @@
 
   <!-- DNS -->
   <section data-view="dns" aria-labelledby="h-dns" hidden>
-    <div class="view-head"><span class="mt-label">DNS</span><h1 id="h-dns">DNS lookup</h1><p>Query the DNS records of a domain.</p></div>
+    <div class="view-head"><h1 id="h-dns">DNS lookup</h1><p>Query the DNS records of a domain.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div><label class="field-label" for="dns-in">Domain <span aria-hidden="true">*</span></label><input class="input" id="dns-in" type="text" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="dns-error" /><p class="field-error" id="dns-error" hidden></p></div>
@@ -250,7 +249,7 @@
 
   <!-- IP -->
   <section data-view="ip" aria-labelledby="h-ip" hidden>
-    <div class="view-head"><span class="mt-label">IP</span><h1 id="h-ip">What is my IP</h1><p>The public address and headers the server sees for your request.</p></div>
+    <div class="view-head"><h1 id="h-ip">What is my IP</h1><p>The public address and headers the server sees for your request.</p></div>
     <div class="result">
       <span class="mt-label sample">Sample response · documentation address, the server fills the real one</span>
       <span class="big" style="font-size: var(--text-2xl)">203.0.113.42</span>
@@ -260,7 +259,7 @@
 
   <!-- OCR -->
   <section data-view="ocr" aria-labelledby="h-ocr" hidden>
-    <div class="view-head"><span class="mt-label">OCR</span><h1 id="h-ocr">Image to text</h1><p>Upload an image, get its text back.</p></div>
+    <div class="view-head"><h1 id="h-ocr">Image to text</h1><p>Upload an image, get its text back.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form">
         <div><label class="field-label" for="ocr-in">Image <span aria-hidden="true">*</span></label><input class="input" id="ocr-in" type="file" accept="image/png,image/jpeg,image/webp" style="padding-block: 10px" aria-describedby="ocr-help ocr-error" /><p class="field-help" id="ocr-help">PNG, JPEG or WebP.</p><p class="field-error" id="ocr-error" hidden></p></div>
@@ -272,13 +271,13 @@
 
   <!-- FINGERPRINT -->
   <section data-view="fingerprint" aria-labelledby="h-fp" hidden>
-    <div class="view-head"><span class="mt-label">Fingerprint</span><h1 id="h-fp">Browser fingerprint</h1><p>What your browser exposes to any site you visit. Read live from this browser.</p></div>
-    <div class="result"><div class="result-head"><span class="status status-ok">read from navigator</span><button class="btn btn-ghost" id="fp-copy" type="button">Copy as JSON</button></div><dl class="kv" id="fp-out"></dl></div>
+    <div class="view-head"><h1 id="h-fp">Browser fingerprint</h1><p>What your browser exposes to any site you visit. Read live from this browser.</p></div>
+    <div class="result"><div class="result-head"><h2 class="mt-label">Read from this browser</h2><button class="btn btn-ghost" id="fp-copy" type="button">Copy as JSON</button></div><dl class="kv" id="fp-out"></dl></div>
   </section>
 
   <!-- DASHBOARD -->
   <section data-view="dashboard" aria-labelledby="h-dash" hidden>
-    <div class="view-head"><span class="mt-label">POST /api/dashboard</span><h1 id="h-dash">Dashboard</h1><p>Group your links in a personal dashboard you can reopen by its ID.</p></div>
+    <div class="view-head"><h1 id="h-dash">Dashboard</h1><p>Group your links in a personal dashboard you can reopen by its ID.</p></div>
     <div class="tool split" id="dash-create">
       <div class="panel mt-clip form">
         <div><label class="field-label" for="dash-name">Dashboard name <span aria-hidden="true">*</span></label><input class="input" id="dash-name" type="text" autocomplete="off" placeholder="Enter dashboard name" aria-describedby="dash-error" /><p class="field-error" id="dash-error" hidden></p></div>
@@ -289,13 +288,13 @@
     </div>
     <div class="tool split" id="dash-view" hidden>
       <div class="panel mt-clip form">
-        <div><span class="mt-label">Name</span><h2 id="dash-title" style="font-size: var(--text-xl); margin-top: var(--space-2)"></h2><p class="empty-note" id="dash-sub" style="margin-top: var(--space-2)"></p><span class="mt-meta" id="dash-id"></span></div>
+        <div><h2 id="dash-title" style="font-size: var(--text-xl)"></h2><p class="empty-note" id="dash-sub" style="margin-top: var(--space-2)"></p><span class="mt-meta" id="dash-id"></span></div>
         <div><label class="field-label" for="dl-title">Link title</label><input class="input" id="dl-title" type="text" autocomplete="off" /></div>
         <div><label class="field-label" for="dl-url">Link URL <span aria-hidden="true">*</span></label><input class="input" id="dl-url" type="url" inputmode="url" autocomplete="off" aria-describedby="dl-error" /><p class="field-error" id="dl-error" hidden></p></div>
         <div class="actions"><button class="btn btn-primary mt-clip" id="dl-add" type="button">Add link</button><button class="btn btn-secondary" id="dash-spray" type="button">Spray all</button></div>
       </div>
       <div>
-        <span class="mt-label">Links · <span id="dl-count">0</span></span>
+        <h3 class="mt-label">Links · <span id="dl-count">0</span></h3>
         <ul class="mono-list" id="dl-list" style="margin-top: var(--space-3)"></ul>
         <p class="empty-note" id="dl-empty" style="margin-top: var(--space-3)">This dashboard is empty. Add a first link.</p>
       </div>
@@ -304,7 +303,7 @@
 
   <!-- ABUSE -->
   <section data-view="abuse" aria-labelledby="h-abuse" hidden>
-    <div class="view-head"><span class="mt-label">Abuse</span><h1 id="h-abuse">Report an abusive link</h1><p>Phishing, malware or illegal content behind a sol4.space link? Tell us, we review every report.</p></div>
+    <div class="view-head"><h1 id="h-abuse">Report an abusive link</h1><p>Phishing, malware or illegal content behind a sol4.space link? Tell us, we review every report.</p></div>
     <div class="tool split">
       <div class="panel mt-clip form" id="abuse-form">
         <div><label class="field-label" for="ab-url">Reported link <span aria-hidden="true">*</span></label><input class="input" id="ab-url" type="url" inputmode="url" autocomplete="off" placeholder="https://sol4.space/…" aria-describedby="ab-url-error" /><p class="field-error" id="ab-url-error" hidden></p></div>
@@ -313,7 +312,7 @@
         <div><label class="field-label" for="ab-mail">Your email (optional)</label><input class="input" id="ab-mail" type="email" autocomplete="email" aria-describedby="ab-mail-error" /><p class="field-error" id="ab-mail-error" hidden></p></div>
         <div class="actions"><button class="btn btn-primary mt-clip" id="ab-go" type="button">Send report</button></div>
       </div>
-      <div class="result" id="ab-result" hidden aria-live="polite"><span class="status status-ok">202 Accepted</span><p>Report received for <code id="ab-echo"></code>. The link stays active until reviewed.</p><div class="actions"><button class="btn btn-secondary" id="ab-again" type="button">Report another link</button></div></div>
+      <div class="result" id="ab-result" hidden aria-live="polite"><span class="mt-label sample">Sample response · nothing is sent</span><span class="status status-ok">Report sent</span><p>Report received for <code id="ab-echo"></code>. The link stays active until reviewed.</p><div class="actions"><button class="btn btn-secondary" id="ab-again" type="button">Report another link</button></div></div>
     </div>
   </section>
 </main>
@@ -488,7 +487,7 @@
     const v = $('qr-in').value.trim();
     if (!v) { err('qr-in', 'qr-error', 'Enter a text or a URL to encode.'); $('qr-in').focus(); return; }
     err('qr-in', 'qr-error', '');
-    $('qr-api').textContent = 'GET /api/qr?text=' + encodeURIComponent(v);
+    $('qr-api').textContent = 'Encodes: ' + v;
     $('qr-result').hidden = false;
   }
   $('qr-go').addEventListener('click', qrGo); onEnter(['qr-in'], qrGo);
