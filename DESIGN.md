@@ -96,6 +96,29 @@ dropped so the outer `--focus-ring` stays visible: square corners while focused 
 - Fast and quiet: `--motion-fast` 120ms for hover, `--motion-base` 200ms for state changes.
 - No glow, no scanlines, no flicker. Honour `prefers-reduced-motion`.
 
+### Server updates (htmx)
+
+What the user sees when part of a page changes without a reload. Version, fragments and controller rules are
+in Marstech-Configs `llm/shared/development-preferences.md`.
+
+- **Target**: one region with an `id`, named in `hx-target` by the element that sends the request. `hx-swap="outerHTML"`
+  when the fragment contains the region itself.
+- **Focus**: every focusable element inside a swapped region has an `id`, htmx uses it to restore the focus.
+  A button disabled during the request loses the focus and htmx does not restore it: the fragment puts
+  `autofocus` on the element to continue from.
+- **In progress**: the sending button is disabled (`hx-disable`). When the wait is noticeable, a short text says
+  what is happening ("Reading the image..."), in the button or next to it. The Skin ships no indicator class:
+  the rules live in the project's CSS, with `includeIndicatorCSS` off so that htmx does not add its own.
+- **Announcements**: the region has `aria-live="polite"`, an error message `role="alert"`. No `aria-live` on a
+  region that polls: it would be read out at each refresh.
+- **Errors**: never silent, and the user's input stays. By default the error is a fragment in the same target,
+  sent with its real status. A polled region that must survive an error carries `hx-status:4xx="swap:none"` and
+  `hx-status:5xx="swap:none"`. The `noSwap` setting does the same for the whole page: every form then needs its
+  expected failures sent with 200, and its own message for the others.
+- **Polling**: only while work is pending. The region polls itself with `hx-swap="outerHTML"`, and the last
+  fragment replaces it without `hx-trigger`. With the default swap the trigger stays and polling never stops.
+- **Destructive actions**: `hx-confirm` on a `.btn-danger`.
+
 ## 8. Voice & Brand
 
 - Short, technical, factual labels ("Raccourcir un lien", "Lien créé").

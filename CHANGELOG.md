@@ -12,6 +12,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `DESIGN.md` §9: two content anti-patterns, context leakage and status without a state, taken from the
   "LLM UI Smells" checklist (MARSTECH-1027)
 - `docs/adr/0001-mono-labels-must-inform.md` (MARSTECH-1027)
+- `DESIGN.md` §7: "Server updates (htmx)", how a page shows waiting, errors and focus when it changes without a
+  reload. No change to the CSS (MARSTECH-977)
 
 ### Changed
 
